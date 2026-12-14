@@ -62,7 +62,7 @@ def server_env():
 
 
 def text_of(result):
-    assert not result.isError, result
+    assert not result.is_error, result
     return "\n".join(c.text for c in result.content if c.type == "text")
 
 
@@ -71,7 +71,7 @@ async def session_scenario(notes, cache):
     params = StdioServerParameters(command=command[0], args=command[1:], env=server_env())
     async with stdio_client(params) as (read, write), ClientSession(read, write) as session:
         init = await session.initialize()
-        assert init.serverInfo.name == "e2e"
+        assert init.server_info.name == "e2e"
         assert "End-to-end test notes" in init.instructions
         assert "search_notes" in init.instructions
 

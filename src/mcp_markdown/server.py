@@ -8,7 +8,7 @@ import re
 import sys
 from pathlib import Path
 
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
 from .index import DEFAULT_MAX_FILE_BYTES, NotesIndex
 from .parsing import (
@@ -91,7 +91,7 @@ def build_instructions(name: str, description: str) -> str:
     )
 
 
-def build_server(args) -> FastMCP:
+def build_server(args) -> MCPServer:
     notes_dir = args.notes_dir.expanduser().resolve()
     if not notes_dir.is_dir():
         raise SystemExit(f"--notes-dir is not a directory: {notes_dir}")
@@ -117,7 +117,7 @@ def build_server(args) -> FastMCP:
             )
         return text
 
-    mcp = FastMCP(args.name, instructions=build_instructions(args.name, args.description))
+    mcp = MCPServer(args.name, instructions=build_instructions(args.name, args.description))
 
     @mcp.tool()
     def search_notes(query: str, limit: int = 5) -> str:

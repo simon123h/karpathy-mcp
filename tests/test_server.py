@@ -9,7 +9,7 @@ def make_server(notes, cache, *extra):
 
 
 def call(mcp, tool, **arguments):
-    return asyncio.run(mcp.call_tool(tool, arguments))[1]["result"]
+    return asyncio.run(mcp.call_tool(tool, arguments)).content[0].text
 
 
 def hits(text):
