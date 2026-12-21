@@ -25,7 +25,7 @@ where = ["src"]
 
 [project.optional-dependencies]
 test = ["pytest"]
-dev = ["pytest", "ruff==0.17.7", "pre-commit"]
+dev = ["pytest", "ruff==0.17.8", "pre-commit"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
